@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lead Prioritisation: Neural Decision System</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      background: #ffffff;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(90deg, #0f172a, #1e293b);
+      padding: 48px 80px 52px;
+      position: relative;
+    }
+
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #7c3aed, #a78bfa);
+    }
+
+    .header-tag {
+      font-size: 13px;
+      font-weight: 600;
+      color: #7c3aed;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .header h1 {
+      font-size: 38px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+
+    .header .subtitle {
+      font-size: 17px;
+      color: #94a3b8;
+      letter-spacing: 0.2px;
+      margin-bottom: 16px;
+    }
+
+    .header .accent-line {
+      width: 300px;
+      height: 3px;
+      background: #7c3aed;
+      border-radius: 2px;
+      margin-bottom: 16px;
+    }
+
+    .header .footnote {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 80px;
+    }
+
+    /* ── RECOMMENDATION BAR ── */
+    .recommendation-bar {
+      background: #f5f3ff;
+      border-bottom: 1px solid #ede9fe;
+      padding: 20px 80px;
+    }
+
+    .recommendation-bar .inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 16px;
+      align-items: baseline;
+    }
+
+    .recommendation-bar .tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #7c3aed;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      padding: 4px 12px;
+      background: #ede9fe;
+      border-radius: 4px;
+    }
+
+    .recommendation-bar p {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.6;
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      padding: 56px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .section:last-child { border-bottom: none; }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-badge .num {
+      width: 26px;
+      height: 26px;
+      background: #7c3aed;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .section-badge .label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #7c3aed;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .section h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    .section .desc {
+      font-size: 14px;
+      color: #64748b;
+      line-height: 1.7;
+      max-width: 900px;
+      margin-bottom: 32px;
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 24px 28px;
+      transition: filter 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      filter: drop-shadow(0 4px 8px rgba(124, 58, 237, 0.12));
+    }
+
+    /* ── SECTION 1: ReLU GATE ── */
+    .relu-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .gate-card {
+      position: relative;
+      padding-left: 36px;
+    }
+
+    .gate-card .border-accent {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      border-radius: 2px;
+    }
+
+    .gate-card .border-accent.grey { background: #94a3b8; }
+    .gate-card .border-accent.green { background: #10b981; }
+
+    .gate-card .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .gate-card .card-title.grey { color: #64748b; }
+    .gate-card .card-title.green { color: #059669; }
+
+    .gate-card .card-sub {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 16px;
+    }
+
+    /* Flow diagram inside gate cards */
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .flow .pill {
+      padding: 6px 16px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .flow .pill.inactive {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #94a3b8;
+    }
+
+    .flow .pill.active-green {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #059669;
+    }
+
+    .flow .relu-box {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 6px 18px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .flow .arrow {
+      font-size: 18px;
+      color: #cbd5e1;
+    }
+
+    .flow .arrow.green { color: #10b981; }
+
+    .gate-card .gate-label {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .gate-card .gate-label.grey { color: #475569; }
+    .gate-card .gate-label.green { color: #059669; }
+
+    .gate-card .gate-desc {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    /* ReLU graph card */
+    .relu-graph-card {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: center;
+      padding: 32px;
+    }
+
+    .relu-graph-card svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* ── SECTION 2: DECISION REGIMES ── */
+    .regimes-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+    }
+
+    .regime-plane {
+      padding: 32px;
+    }
+
+    .regime-plane svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .regime-legends {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .regime-legend-card {
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .regime-legend-card .border-accent {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      border-radius: 2px;
+    }
+
+    .regime-legend-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .regime-legend-card .summary {
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    .regime-legend-card .detail {
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    .regime-legend-card.red { background: #fff5f5; border-color: #fecaca; }
+    .regime-legend-card.red .border-accent { background: #ef4444; }
+    .regime-legend-card.red h3 { color: #dc2626; }
+
+    .regime-legend-card.amber { background: #fffbeb; border-color: #fde68a; }
+    .regime-legend-card.amber .border-accent { background: #f59e0b; }
+    .regime-legend-card.amber h3 { color: #d97706; }
+
+    .regime-legend-card.green { background: #ecfdf5; border-color: #a7f3d0; }
+    .regime-legend-card.green .border-accent { background: #10b981; }
+    .regime-legend-card.green h3 { color: #059669; }
+
+    /* ── SECTION 3: MODEL COMPUTATION ── */
+    .compute-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 24px;
+    }
+
+    .nn-card { padding: 32px; }
+
+    .nn-card svg { width: 100%; height: auto; }
+
+    .pipeline-card {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+    }
+
+    .pipeline-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 24px;
+    }
+
+    .pipeline-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .pipeline-step .step-num {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      background: #7c3aed;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .pipeline-step .step-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 2px;
+    }
+
+    .pipeline-step .step-desc {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .pipeline-result {
+      border-top: 1px solid #ede9fe;
+      padding-top: 16px;
+      margin-top: 8px;
+      font-size: 13px;
+      color: #7c3aed;
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    /* ── SECTION 4: DEPTH ── */
+    .depth-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 24px;
+    }
+
+    .layer-progression {
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .layer-block {
+      border-radius: 10px;
+      padding: 20px 24px;
+      text-align: center;
+      transition: transform 0.2s;
+      flex: 1;
+    }
+
+    .layer-block:hover { transform: scale(1.04); }
+
+    .layer-block h4 {
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .layer-block p {
+      font-size: 10px;
+      line-height: 1.4;
+    }
+
+    .layer-block.l1 {
+      background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+      color: #6d28d9;
+    }
+
+    .layer-block.l2 {
+      background: linear-gradient(135deg, #c4b5fd, #a78bfa);
+      color: #ffffff;
+    }
+
+    .layer-block.l3 {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      color: #ffffff;
+    }
+
+    .layer-arrow-icon {
+      font-size: 20px;
+      color: #7c3aed;
+      flex-shrink: 0;
+    }
+
+    .depth-info-card {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .depth-info-card .text {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .depth-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .depth-bar-row .bar-label {
+      font-size: 12px;
+      color: #94a3b8;
+      min-width: 60px;
+    }
+
+    .depth-bar-row .bar-label.active {
+      color: #7c3aed;
+      font-weight: 600;
+    }
+
+    .depth-bar-row .bar {
+      height: 16px;
+      border-radius: 4px;
+    }
+
+    .depth-bar-row .bar.short {
+      width: 60px;
+      background: #ddd6fe;
+    }
+
+    .depth-bar-row .bar.long {
+      width: 200px;
+      background: #7c3aed;
+    }
+
+    .depth-bar-row .bar-note {
+      font-size: 9px;
+      color: #94a3b8;
+    }
+
+    .depth-bar-row .bar-note.active {
+      color: #7c3aed;
+    }
+
+    /* ── SECTION 5: RISKS & NEXT STEPS ── */
+    .risks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .risk-card {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+    }
+
+    .risk-card h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #d97706;
+      margin-bottom: 6px;
+    }
+
+    .risk-card p {
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .next-steps-table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-bottom: 32px;
+    }
+
+    .next-steps-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 10px 16px;
+      border-bottom: 2px solid #7c3aed;
+    }
+
+    .next-steps-table td {
+      font-size: 14px;
+      color: #334155;
+      padding: 12px 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .next-steps-table td:first-child {
+      font-weight: 700;
+      color: #7c3aed;
+      width: 50px;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    .metric-card h4 {
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .metric-card .baseline {
+      font-size: 13px;
+      color: #94a3b8;
+      text-decoration: line-through;
+      margin-bottom: 4px;
+    }
+
+    .metric-card .target {
+      font-size: 15px;
+      color: #059669;
+      font-weight: 600;
+    }
+
+    /* ── INSIGHT BOXES ── */
+    .insight-box {
+      background: #f5f3ff;
+      border: 1px solid #ede9fe;
+      border-radius: 10px;
+      padding: 16px 22px;
+      margin-top: 28px;
+    }
+
+    .insight-box .insight-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #7c3aed;
+      display: inline;
+      margin-right: 8px;
+    }
+
+    .insight-box .insight-text {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.6;
+      display: inline;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: linear-gradient(90deg, #0f172a, #1e293b);
+      padding: 36px 80px;
+      text-align: center;
+      position: relative;
+    }
+
+    .footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #7c3aed, #a78bfa);
+    }
+
+    .footer p {
+      font-size: 14px;
+      color: #94a3b8;
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+
+    .footer .small {
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    /* ── SVG EMBED ── */
+    .svg-section {
+      padding: 56px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .svg-section .section-badge {
+      margin-bottom: 20px;
+    }
+
+    .svg-section h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    .svg-section .desc {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 32px;
+    }
+
+    .svg-embed {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 24px;
+      overflow: hidden;
+      filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.06));
+    }
+
+    .svg-embed img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <header class="header">
+    <div class="header-tag">Executive Briefing</div>
+    <h1>Lead Prioritisation as a Decision System</h1>
+    <div class="subtitle">How ReLU neural networks convert behavioural signals into actionable priority regimes</div>
+    <div class="accent-line"></div>
+    <div class="footnote">A structured framework for allocating finite sales capacity to the highest-value opportunities using learned conditional decision logic.</div>
+  </header>
+
+  <!-- ═══════════════ RECOMMENDATION ═══════════════ -->
+  <div class="recommendation-bar">
+    <div class="inner">
+      <span class="tag">Recommendation</span>
+      <p>Deploy the neural scoring model in parallel with the current manual process for 30 days. Based on historical back-testing, the model improves lead-to-conversion alignment and reduces time-to-contact for high-value prospects.</p>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- ═══════════════ SECTION 1: ReLU GATE ═══════════════ -->
+    <div class="section">
+      <div class="section-badge">
+        <div class="num">1</div>
+        <div class="label">ReLU Gate</div>
+      </div>
+      <h2>The On / Off Mechanism</h2>
+      <p class="desc">Each hidden unit applies a Rectified Linear Unit (ReLU) function &mdash; a conditional gate that determines whether a decision component participates in the final score. This is the fundamental building block of selective activation.</p>
+
+      <div class="relu-row">
+        <!-- Negative input card -->
+        <div class="card gate-card">
+          <div class="border-accent grey"></div>
+          <div class="card-title grey">Negative Input Signal</div>
+          <div class="card-sub">(weighted sum &lt; 0)</div>
+          <div class="flow">
+            <span class="pill inactive">-0.7</span>
+            <span class="arrow">&rarr;</span>
+            <span class="relu-box">ReLU</span>
+            <span class="arrow">- - &rarr;</span>
+            <span class="pill inactive">0</span>
+          </div>
+          <div class="gate-label grey">Inactive gate</div>
+          <div class="gate-desc">This decision component is fully suppressed. It contributes nothing to the final score. <em style="color:#7c3aed; font-weight:600;">max(0, -0.7) = 0</em></div>
+        </div>
+
+        <!-- Positive input card -->
+        <div class="card gate-card">
+          <div class="border-accent green"></div>
+          <div class="card-title green">Positive Input Signal</div>
+          <div class="card-sub">(weighted sum &gt; 0)</div>
+          <div class="flow">
+            <span class="pill active-green">+2.3</span>
+            <span class="arrow green">&rarr;</span>
+            <span class="relu-box">ReLU</span>
+            <span class="arrow green">&rarr;</span>
+            <span class="pill active-green">2.3</span>
+          </div>
+          <div class="gate-label green">Active gate</div>
+          <div class="gate-desc">This component passes its weighted signal through linearly, contributing proportionally to the output. <em style="color:#7c3aed; font-weight:600;">max(0, +2.3) = 2.3</em></div>
+        </div>
+      </div>
+
+      <!-- ReLU function graph -->
+      <div class="card relu-graph-card">
+        <svg viewBox="0 0 500 220" width="500" height="220" font-family="'Segoe UI', Arial, sans-serif">
+          <text x="20" y="20" font-size="13" font-weight="700" fill="#475569">Activation Function</text>
+          <text x="20" y="38" font-size="10" fill="#94a3b8">Rectified Linear Unit &mdash; the conditional gate applied at each hidden node</text>
+          <!-- Axes -->
+          <line x1="150" y1="180" x2="150" y2="55" stroke="#cbd5e1" stroke-width="1.5"/>
+          <line x1="50" y1="155" x2="460" y2="155" stroke="#cbd5e1" stroke-width="1.5"/>
+          <polygon points="150,55 147,62 153,62" fill="#cbd5e1"/>
+          <polygon points="460,155 453,152 453,158" fill="#cbd5e1"/>
+          <!-- Grid -->
+          <line x1="50" y1="120" x2="460" y2="120" stroke="#f1f5f9" stroke-width="1"/>
+          <line x1="50" y1="85" x2="460" y2="85" stroke="#f1f5f9" stroke-width="1"/>
+          <line x1="300" y1="55" x2="300" y2="180" stroke="#f1f5f9" stroke-width="1"/>
+          <!-- ReLU line -->
+          <polyline points="50,155 150,155 440,65" fill="none" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Shaded area -->
+          <polygon points="150,155 440,65 440,155" fill="#7c3aed" opacity="0.05"/>
+          <!-- Origin -->
+          <circle cx="150" cy="155" r="5" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>
+          <!-- Labels -->
+          <text x="80" y="175" font-size="10" fill="#94a3b8">x &lt; 0</text>
+          <text x="370" y="175" font-size="10" fill="#94a3b8">x &gt; 0</text>
+          <text x="160" y="68" font-size="10" fill="#94a3b8">f(x)</text>
+          <text x="150" y="198" font-size="10" fill="#94a3b8" text-anchor="middle">0</text>
+          <!-- Annotations -->
+          <text x="95" y="140" font-size="9" fill="#94a3b8" text-anchor="middle">suppressed</text>
+          <text x="95" y="130" font-size="9" fill="#94a3b8" text-anchor="middle">(output = 0)</text>
+          <text x="370" y="100" font-size="9" fill="#7c3aed" text-anchor="middle">proportional</text>
+          <text x="370" y="110" font-size="9" fill="#7c3aed" text-anchor="middle">(output = x)</text>
+          <!-- Formula badge -->
+          <rect x="270" y="70" width="150" height="28" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+          <text x="345" y="89" font-size="13" font-weight="600" fill="#7c3aed" text-anchor="middle">f(x) = max(0, x)</text>
+        </svg>
+      </div>
+
+      <div class="insight-box">
+        <span class="insight-label">Key Insight</span>
+        <span class="insight-text">ReLU creates a network of selective, data-driven gates. Each gate independently decides whether its associated decision component participates. The combination of active and inactive gates defines which scoring rule applies to a given lead.</span>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SECTION 2: DECISION REGIMES ═══════════════ -->
+    <div class="section">
+      <div class="section-badge">
+        <div class="num">2</div>
+        <div class="label">Decision Regimes</div>
+      </div>
+      <h2>Partitioning the Input Space</h2>
+      <p class="desc">The combination of active and inactive ReLU gates partitions the feature space into distinct regions. Within each region, a different linear scoring rule applies. The model learns both where to draw boundaries and which rule governs each region.</p>
+
+      <div class="regimes-layout">
+        <!-- 2D Plane -->
+        <div class="card regime-plane">
+          <svg viewBox="0 0 460 400" width="460" height="400" font-family="'Segoe UI', Arial, sans-serif">
+            <!-- Axes -->
+            <line x1="60" y1="340" x2="60" y2="30" stroke="#334155" stroke-width="1.5"/>
+            <line x1="60" y1="340" x2="430" y2="340" stroke="#334155" stroke-width="1.5"/>
+            <polygon points="430,340 423,337 423,343" fill="#334155"/>
+            <polygon points="60,30 57,37 63,37" fill="#334155"/>
+
+            <!-- Axis labels -->
+            <text x="245" y="380" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">Website Engagement (page views, time, return visits)</text>
+            <text x="18" y="190" font-size="11" font-weight="600" fill="#334155" text-anchor="middle" transform="rotate(-90, 18, 190)">Firm Size</text>
+
+            <!-- Tick marks -->
+            <line x1="160" y1="340" x2="160" y2="348" stroke="#334155" stroke-width="1"/>
+            <text x="160" y="362" font-size="9" fill="#94a3b8" text-anchor="middle">Low</text>
+            <line x1="280" y1="340" x2="280" y2="348" stroke="#334155" stroke-width="1"/>
+            <text x="280" y="362" font-size="9" fill="#94a3b8" text-anchor="middle">Med</text>
+            <line x1="400" y1="340" x2="400" y2="348" stroke="#334155" stroke-width="1"/>
+            <text x="400" y="362" font-size="9" fill="#94a3b8" text-anchor="middle">High</text>
+            <line x1="52" y1="260" x2="60" y2="260" stroke="#334155" stroke-width="1"/>
+            <text x="48" y="264" font-size="9" fill="#94a3b8" text-anchor="end">S</text>
+            <line x1="52" y1="185" x2="60" y2="185" stroke="#334155" stroke-width="1"/>
+            <text x="48" y="189" font-size="9" fill="#94a3b8" text-anchor="end">M</text>
+            <line x1="52" y1="110" x2="60" y2="110" stroke="#334155" stroke-width="1"/>
+            <text x="48" y="114" font-size="9" fill="#94a3b8" text-anchor="end">L</text>
+
+            <!-- Region fills -->
+            <rect x="61" y="31" width="155" height="308" fill="#fef2f2" opacity="0.55" rx="2"/>
+            <rect x="216" y="185" width="184" height="154" fill="#fffbeb" opacity="0.55" rx="2"/>
+            <rect x="216" y="31" width="184" height="154" fill="#ecfdf5" opacity="0.55" rx="2"/>
+
+            <!-- Boundary lines -->
+            <line x1="216" y1="31" x2="216" y2="339" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4"/>
+            <line x1="216" y1="185" x2="400" y2="185" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4"/>
+
+            <!-- Region labels -->
+            <circle cx="135" cy="185" r="22" fill="#ef4444" opacity="0.12"/>
+            <text x="135" y="190" font-size="20" font-weight="700" fill="#dc2626" text-anchor="middle">A</text>
+            <text x="135" y="210" font-size="9" fill="#dc2626" text-anchor="middle">LOW</text>
+
+            <circle cx="308" cy="262" r="22" fill="#f59e0b" opacity="0.12"/>
+            <text x="308" y="267" font-size="20" font-weight="700" fill="#d97706" text-anchor="middle">B</text>
+            <text x="308" y="287" font-size="9" fill="#d97706" text-anchor="middle">MODERATE</text>
+
+            <circle cx="308" cy="108" r="22" fill="#10b981" opacity="0.12"/>
+            <text x="308" y="113" font-size="20" font-weight="700" fill="#059669" text-anchor="middle">C</text>
+            <text x="308" y="133" font-size="9" fill="#059669" text-anchor="middle">HIGHEST</text>
+          </svg>
+        </div>
+
+        <!-- Legend cards -->
+        <div class="regime-legends">
+          <div class="card regime-legend-card red">
+            <div class="border-accent"></div>
+            <h3>Region A &mdash; Low Engagement</h3>
+            <div class="summary">Score remains low regardless of firm size.</div>
+            <div class="detail">Behavioural intent is insufficient to warrant direct sales attention. No engagement gates are activated &mdash; all engagement-linked units output zero.</div>
+          </div>
+          <div class="card regime-legend-card amber">
+            <div class="border-accent"></div>
+            <h3>Region B &mdash; High Engagement / Small Firm</h3>
+            <div class="summary">Moderate priority &mdash; strong interest but limited deal value.</div>
+            <div class="detail">Engagement gates active, but firm-size gates remain below threshold. Partial activation pattern creates moderate but bounded scores.</div>
+          </div>
+          <div class="card regime-legend-card green">
+            <div class="border-accent"></div>
+            <h3>Region C &mdash; High Engagement / Large Firm</h3>
+            <div class="summary">Highest priority &mdash; strong intent combined with high deal potential.</div>
+            <div class="detail">Both engagement and firm-size gates fully activated. Full activation pattern yields the maximum priority score range.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-box">
+        <span class="insight-label">Key Insight</span>
+        <span class="insight-text">The model does not apply a single rule to all leads. It learns distinct scoring functions for different regions of the input space. Regime boundaries are derived from data and correspond to operationally meaningful thresholds in engagement and firm profile.</span>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SECTION 3: MODEL COMPUTATION ═══════════════ -->
+    <div class="section">
+      <div class="section-badge">
+        <div class="num">3</div>
+        <div class="label">Model Computation</div>
+      </div>
+      <h2>How the Model Computes</h2>
+      <p class="desc">The network transforms raw behavioural and firmographic inputs into a continuous priority score (0&ndash;1) through a sequence of linear transformations and conditional activations. The architecture learns which combinations of signals matter most.</p>
+
+      <div class="compute-layout">
+        <!-- Neural network diagram -->
+        <div class="card nn-card">
+          <svg viewBox="0 0 520 240" width="520" height="240" font-family="'Segoe UI', Arial, sans-serif">
+            <!-- Connection lines -->
+            <line x1="100" y1="70" x2="228" y2="62" stroke="#7c3aed" stroke-width="2.5" opacity="0.6"/>
+            <line x1="100" y1="170" x2="228" y2="172" stroke="#7c3aed" stroke-width="2.5" opacity="0.6"/>
+            <line x1="100" y1="170" x2="228" y2="117" stroke="#7c3aed" stroke-width="2" opacity="0.35"/>
+            <line x1="100" y1="70" x2="228" y2="117" stroke="#cbd5e1" stroke-width="1" opacity="0.3"/>
+            <line x1="100" y1="70" x2="228" y2="172" stroke="#cbd5e1" stroke-width="1" opacity="0.2"/>
+            <line x1="100" y1="170" x2="228" y2="62" stroke="#cbd5e1" stroke-width="1" opacity="0.2"/>
+            <line x1="282" y1="62" x2="418" y2="115" stroke="#10b981" stroke-width="2.5" opacity="0.6"/>
+            <line x1="282" y1="172" x2="418" y2="125" stroke="#10b981" stroke-width="2" opacity="0.35"/>
+            <line x1="282" y1="117" x2="418" y2="120" stroke="#cbd5e1" stroke-width="1" opacity="0.3"/>
+
+            <!-- Labels -->
+            <text x="75" y="28" font-size="10" font-weight="700" fill="#64748b" text-anchor="middle" letter-spacing="0.5">INPUTS</text>
+            <text x="255" y="28" font-size="10" font-weight="700" fill="#64748b" text-anchor="middle" letter-spacing="0.5">HIDDEN (ReLU)</text>
+            <text x="445" y="28" font-size="10" font-weight="700" fill="#64748b" text-anchor="middle" letter-spacing="0.5">OUTPUT</text>
+
+            <!-- Input nodes -->
+            <circle cx="75" cy="70" r="28" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+            <text x="75" y="66" font-size="9" fill="#94a3b8" text-anchor="middle">Website</text>
+            <text x="75" y="78" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="600">Engagement</text>
+            <circle cx="75" cy="170" r="28" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+            <text x="75" y="166" font-size="9" fill="#94a3b8" text-anchor="middle">Company</text>
+            <text x="75" y="178" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="600">Firm Size</text>
+
+            <!-- Hidden nodes -->
+            <circle cx="255" cy="62" r="24" fill="url(#purpleG)"/>
+            <text x="255" y="67" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="600">h1</text>
+            <circle cx="255" cy="117" r="24" fill="url(#purpleG)"/>
+            <text x="255" y="122" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="600">h2</text>
+            <circle cx="255" cy="172" r="24" fill="url(#purpleG)"/>
+            <text x="255" y="177" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="600">h3</text>
+
+            <!-- Output node -->
+            <circle cx="445" cy="120" r="36" fill="url(#greenG)"/>
+            <text x="445" y="115" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700">Priority</text>
+            <text x="445" y="130" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700">Score</text>
+            <text x="445" y="170" font-size="9" fill="#64748b" text-anchor="middle">(continuous 0 &ndash; 1)</text>
+
+            <!-- Weight labels -->
+            <text x="160" y="58" font-size="8" fill="#7c3aed" font-weight="600">w1</text>
+            <text x="160" y="168" font-size="8" fill="#7c3aed" font-weight="600">w2</text>
+
+            <defs>
+              <linearGradient id="purpleG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#8b5cf6"/>
+                <stop offset="100%" stop-color="#6d28d9"/>
+              </linearGradient>
+              <linearGradient id="greenG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#10b981"/>
+                <stop offset="100%" stop-color="#059669"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <!-- Pipeline card -->
+        <div class="card pipeline-card">
+          <h3>Computation Pipeline</h3>
+          <div class="pipeline-step">
+            <div class="step-num">1</div>
+            <div>
+              <div class="step-title">Linear aggregation</div>
+              <div class="step-desc">Weighted sum of each input feature</div>
+            </div>
+          </div>
+          <div class="pipeline-step">
+            <div class="step-num">2</div>
+            <div>
+              <div class="step-title">ReLU activation</div>
+              <div class="step-desc">Conditional gating &mdash; suppress or pass</div>
+            </div>
+          </div>
+          <div class="pipeline-step">
+            <div class="step-num">3</div>
+            <div>
+              <div class="step-title">Weighted aggregation</div>
+              <div class="step-desc">Active components combined into final score</div>
+            </div>
+          </div>
+          <div class="pipeline-result">= Conditional piecewise linear decision logic</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SECTION 4: DEPTH ═══════════════ -->
+    <div class="section">
+      <div class="section-badge">
+        <div class="num">4</div>
+        <div class="label">Depth</div>
+      </div>
+      <h2>Why Depth Helps</h2>
+      <p class="desc">Each additional layer composes higher-order features from the outputs of previous layers &mdash; enabling the model to capture interaction effects (e.g., engagement that matters differently at different firm sizes) that no single layer can represent.</p>
+
+      <div class="depth-layout">
+        <div class="card layer-progression">
+          <div class="layer-block l1">
+            <h4>Layer 1</h4>
+            <p>Detect individual engagement patterns</p>
+          </div>
+          <div class="layer-arrow-icon">&rarr;</div>
+          <div class="layer-block l2">
+            <h4>Layer 2</h4>
+            <p>Combine behavioural + firmographic signals</p>
+          </div>
+          <div class="layer-arrow-icon">&rarr;</div>
+          <div class="layer-block l3">
+            <h4>Layer 3</h4>
+            <p>Identify high-value opportunities using compound criteria</p>
+          </div>
+        </div>
+
+        <div class="card depth-info-card">
+          <div class="text">Depth enables hierarchical feature composition &mdash; the model can represent interactions that no single layer captures.</div>
+          <div class="depth-bar-row">
+            <span class="bar-label">1 layer</span>
+            <div class="bar short"></div>
+            <span class="bar-note">few regions</span>
+          </div>
+          <div class="depth-bar-row">
+            <span class="bar-label active">3 layers</span>
+            <div class="bar long"></div>
+            <span class="bar-note active">many regions</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SECTION 5: RISKS & NEXT STEPS ═══════════════ -->
+    <div class="section">
+      <div class="section-badge">
+        <div class="num">5</div>
+        <div class="label">Risks &amp; Next Steps</div>
+      </div>
+      <h2>Deployment Considerations</h2>
+      <p class="desc"></p>
+
+      <div class="risks-grid">
+        <div class="card risk-card">
+          <h4>Input Noise</h4>
+          <p>Engagement signals may be noisy, incomplete, or inconsistent across channels.</p>
+        </div>
+        <div class="card risk-card">
+          <h4>Manipulability</h4>
+          <p>Firm size is an imperfect proxy for deal value; engagement metrics can be gamed.</p>
+        </div>
+        <div class="card risk-card">
+          <h4>Interpretability</h4>
+          <p>Model decisions should remain auditable &mdash; regime boundaries can be inspected.</p>
+        </div>
+        <div class="card risk-card">
+          <h4>Drift</h4>
+          <p>Model performance should be monitored as lead behaviour evolves over time.</p>
+        </div>
+      </div>
+
+      <table class="next-steps-table">
+        <thead><tr><th>Step</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Validate model on historical conversion data</td></tr>
+          <tr><td>2</td><td>Run parallel scoring alongside current process for 30 days</td></tr>
+          <tr><td>3</td><td>Establish monitoring dashboard for score distribution and conversion rates</td></tr>
+          <tr><td>4</td><td>Define escalation protocol for edge cases near regime boundaries</td></tr>
+          <tr><td>5</td><td>Schedule quarterly model review and recalibration</td></tr>
+        </tbody>
+      </table>
+
+      <div class="metrics-row">
+        <div class="card metric-card">
+          <h4>Time-to-Contact</h4>
+          <div class="baseline">Variable (manual)</div>
+          <div class="target">Reduced by prioritisation</div>
+        </div>
+        <div class="card metric-card">
+          <h4>Capacity Utilisation</h4>
+          <div class="baseline">Unstructured</div>
+          <div class="target">Allocated by priority regime</div>
+        </div>
+        <div class="card metric-card">
+          <h4>Consistency</h4>
+          <div class="baseline">Operator-dependent</div>
+          <div class="target">Systematic &amp; auditable</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ COMPANION INFOGRAPHIC ═══════════════ -->
+    <div class="svg-section">
+      <div class="section-badge">
+        <div class="num" style="background:#0f172a;">&#9733;</div>
+        <div class="label">Companion Visual</div>
+      </div>
+      <h2>Technical Reference Infographic</h2>
+      <p class="desc">One-page visual reference accompanying this presentation. Hover over elements for additional detail.</p>
+      <div class="svg-embed">
+        <img src="_bmad-output/implementation-artifacts/infographic-relu-lead-prioritisation.svg" alt="Lead Prioritisation Infographic"/>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="footer">
+    <p>Neural networks implement piecewise linear decision rules across regions of the input space.</p>
+    <p>Each regime applies a distinct scoring function learned from historical conversion data.</p>
+    <div class="small">Lead Prioritisation Decision System &middot; Executive Briefing &middot; 5-Slide Board Update</div>
+  </footer>
+
+</body>
+</html>

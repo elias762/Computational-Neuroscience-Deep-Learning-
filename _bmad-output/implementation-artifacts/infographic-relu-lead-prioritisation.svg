@@ -1,0 +1,446 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 2500" width="1200" height="2500" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <linearGradient id="headerGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="layer1Grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ede9fe"/>
+      <stop offset="100%" stop-color="#ddd6fe"/>
+    </linearGradient>
+    <linearGradient id="layer2Grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c4b5fd"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="layer3Grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#6d28d9"/>
+    </linearGradient>
+    <filter id="softShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="cardShadow" x="-2%" y="-2%" width="104%" height="108%">
+      <feDropShadow dx="0" dy="1" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.04"/>
+    </filter>
+    <filter id="hoverShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#7c3aed" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrowPurple" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <path d="M0,0 L10,3.5 L0,7 Z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <path d="M0,0 L10,3.5 L0,7 Z" fill="#10b981"/>
+    </marker>
+    <marker id="arrowGrey" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <path d="M0,0 L10,3.5 L0,7 Z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <style>
+    .hover-card { transition: filter 0.2s ease, transform 0.2s ease; cursor: pointer; }
+    .hover-card:hover { filter: url(#hoverShadow); }
+    .hover-card:hover .card-border { opacity: 1; }
+    .region-hover { transition: opacity 0.2s ease; cursor: pointer; }
+    .region-hover:hover { opacity: 0.9 !important; }
+    .node-pulse { animation: pulse 2.5s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { opacity: 0.55; } 50% { opacity: 0.85; } }
+    .flow-dash { animation: dash 1.5s linear infinite; }
+    @keyframes dash { to { stroke-dashoffset: -20; } }
+    .layer-hover { transition: transform 0.2s ease, filter 0.2s ease; cursor: pointer; transform-origin: center; }
+    .layer-hover:hover { filter: url(#hoverShadow); }
+    .tooltip-text { opacity: 0; transition: opacity 0.2s ease; pointer-events: none; }
+    .hover-card:hover .tooltip-text { opacity: 1; }
+  </style>
+
+  <!-- Background -->
+  <rect width="1200" height="2500" fill="#ffffff"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <rect x="0" y="0" width="1200" height="180" fill="url(#headerGrad)"/>
+  <rect x="0" y="175" width="1200" height="5" fill="url(#accentBar)"/>
+  <text x="80" y="55" font-size="13" fill="#7c3aed" font-weight="600" letter-spacing="2">EXECUTIVE BRIEFING</text>
+  <text x="80" y="92" font-size="38" font-weight="700" fill="#ffffff" letter-spacing="-0.5">Lead Prioritisation as a Decision System</text>
+  <text x="80" y="125" font-size="17" fill="#94a3b8" letter-spacing="0.2">How ReLU neural networks convert behavioural signals into actionable priority regimes</text>
+  <line x1="80" y1="145" x2="380" y2="145" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/>
+  <text x="80" y="168" font-size="12" fill="#64748b">A structured framework for allocating finite sales capacity to the highest-value opportunities using learned conditional decision logic.</text>
+
+
+  <!-- ==================== SECTION 1: ReLU GATE ==================== -->
+  <!-- y starts at 220, generous 40px gap from header -->
+
+  <rect x="80" y="220" width="26" height="26" rx="7" fill="#7c3aed"/>
+  <text x="93" y="238" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="120" y="238" font-size="13" font-weight="700" fill="#7c3aed" letter-spacing="1.5">ReLU GATE</text>
+
+  <text x="80" y="280" font-size="28" font-weight="700" fill="#0f172a">The On / Off Mechanism</text>
+
+  <text x="80" y="315" font-size="14" fill="#64748b">Each hidden unit applies a Rectified Linear Unit (ReLU) function — a conditional gate that determines whether</text>
+  <text x="80" y="337" font-size="14" fill="#64748b">a decision component participates in the final score. This is the fundamental building block of selective activation.</text>
+
+  <!-- 40px gap before cards -->
+
+  <!-- NEGATIVE INPUT CARD -->
+  <g class="hover-card">
+    <rect x="80" y="385" width="500" height="135" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" filter="url(#cardShadow)"/>
+    <rect class="card-border" x="80" y="385" width="5" height="135" rx="2" fill="#94a3b8" opacity="0.6"/>
+    <!-- Title -->
+    <text x="115" y="415" font-size="14" font-weight="700" fill="#64748b" letter-spacing="0.5">NEGATIVE INPUT SIGNAL</text>
+    <text x="380" y="415" font-size="11" fill="#94a3b8">(weighted sum &lt; 0)</text>
+    <!-- Flow: input value -> ReLU -> output -->
+    <rect x="115" y="432" width="55" height="28" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="142" y="451" font-size="12" font-weight="600" fill="#94a3b8" text-anchor="middle">-0.7</text>
+    <line x1="178" y1="446" x2="228" y2="446" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" marker-end="url(#arrowGrey)"/>
+    <rect x="240" y="432" width="80" height="28" rx="6" fill="#0f172a"/>
+    <text x="280" y="451" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">ReLU</text>
+    <line x1="328" y1="446" x2="378" y2="446" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6,4" class="flow-dash"/>
+    <rect x="388" y="432" width="80" height="28" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="428" y="451" font-size="13" font-weight="700" fill="#94a3b8" text-anchor="middle">0</text>
+    <!-- Explanation -->
+    <text x="115" y="490" font-size="13" font-weight="600" fill="#475569">Inactive gate</text>
+    <text x="115" y="508" font-size="12" fill="#94a3b8">This decision component is fully suppressed. It contributes nothing to the</text>
+    <!-- Tooltip on hover -->
+    <text class="tooltip-text" x="485" y="508" font-size="10" fill="#7c3aed" font-weight="600">max(0, -0.7) = 0</text>
+  </g>
+
+  <!-- 30px gap -->
+
+  <!-- POSITIVE INPUT CARD -->
+  <g class="hover-card">
+    <rect x="80" y="550" width="500" height="135" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" filter="url(#cardShadow)"/>
+    <rect class="card-border" x="80" y="550" width="5" height="135" rx="2" fill="#10b981" opacity="0.6"/>
+    <!-- Title -->
+    <text x="115" y="580" font-size="14" font-weight="700" fill="#059669" letter-spacing="0.5">POSITIVE INPUT SIGNAL</text>
+    <text x="380" y="580" font-size="11" fill="#94a3b8">(weighted sum &gt; 0)</text>
+    <!-- Flow: input value -> ReLU -> output -->
+    <rect x="115" y="597" width="55" height="28" rx="14" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
+    <text x="142" y="616" font-size="12" font-weight="600" fill="#059669" text-anchor="middle">+2.3</text>
+    <line x1="178" y1="611" x2="228" y2="611" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowGreen)"/>
+    <rect x="240" y="597" width="80" height="28" rx="6" fill="#0f172a"/>
+    <text x="280" y="616" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">ReLU</text>
+    <line x1="328" y1="611" x2="378" y2="611" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowGreen)"/>
+    <rect x="388" y="597" width="80" height="28" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="1"/>
+    <text x="428" y="616" font-size="13" font-weight="700" fill="#059669" text-anchor="middle">2.3</text>
+    <!-- Explanation -->
+    <text x="115" y="655" font-size="13" font-weight="600" fill="#059669">Active gate</text>
+    <text x="115" y="673" font-size="12" fill="#94a3b8">This component passes its weighted signal through linearly, contributing</text>
+    <!-- Tooltip on hover -->
+    <text class="tooltip-text" x="485" y="673" font-size="10" fill="#7c3aed" font-weight="600">max(0, +2.3) = 2.3</text>
+  </g>
+
+  <!-- RIGHT COLUMN: ReLU graph (aligned with both cards) -->
+  <g class="hover-card">
+    <rect x="620" y="385" width="500" height="300" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" filter="url(#cardShadow)"/>
+    <text x="650" y="418" font-size="14" font-weight="700" fill="#475569">ACTIVATION FUNCTION</text>
+    <text x="650" y="438" font-size="11" fill="#94a3b8">Rectified Linear Unit — the conditional gate applied at each hidden node</text>
+    <!-- Axes -->
+    <line x1="770" y1="645" x2="770" y2="470" stroke="#cbd5e1" stroke-width="1.5"/>
+    <line x1="670" y1="600" x2="1070" y2="600" stroke="#cbd5e1" stroke-width="1.5"/>
+    <polygon points="770,470 766,478 774,478" fill="#cbd5e1"/>
+    <polygon points="1070,600 1062,596 1062,604" fill="#cbd5e1"/>
+    <!-- Grid lines -->
+    <line x1="670" y1="560" x2="1070" y2="560" stroke="#f1f5f9" stroke-width="1"/>
+    <line x1="670" y1="520" x2="1070" y2="520" stroke="#f1f5f9" stroke-width="1"/>
+    <line x1="870" y1="470" x2="870" y2="645" stroke="#f1f5f9" stroke-width="1"/>
+    <line x1="970" y1="470" x2="970" y2="645" stroke="#f1f5f9" stroke-width="1"/>
+    <!-- ReLU curve -->
+    <polyline points="670,600 770,600 1050,480" fill="none" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Shaded area -->
+    <polygon points="770,600 1050,480 1050,600" fill="#7c3aed" opacity="0.05"/>
+    <!-- Origin dot -->
+    <circle cx="770" cy="600" r="6" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>
+    <!-- Axis text -->
+    <text x="710" y="625" font-size="10" fill="#94a3b8">input (x &lt; 0)</text>
+    <text x="970" y="625" font-size="10" fill="#94a3b8">input (x &gt; 0)</text>
+    <text x="785" y="480" font-size="10" fill="#94a3b8">f(x)</text>
+    <text x="770" y="650" font-size="10" fill="#94a3b8" text-anchor="middle">0</text>
+    <!-- Annotations -->
+    <line x1="715" y1="590" x2="715" y2="570" stroke="#94a3b8" stroke-width="1"/>
+    <text x="715" y="563" font-size="9" fill="#94a3b8" text-anchor="middle">suppressed</text>
+    <text x="715" y="552" font-size="9" fill="#94a3b8" text-anchor="middle">(output = 0)</text>
+    <line x1="960" y1="525" x2="960" y2="545" stroke="#7c3aed" stroke-width="1"/>
+    <text x="960" y="558" font-size="9" fill="#7c3aed" text-anchor="middle">proportional</text>
+    <text x="960" y="569" font-size="9" fill="#7c3aed" text-anchor="middle">(output = x)</text>
+    <!-- Formula badge -->
+    <rect x="830" y="488" width="185" height="34" rx="17" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+    <text x="922" y="510" font-size="14" font-weight="600" fill="#7c3aed" text-anchor="middle">f(x) = max(0, x)</text>
+  </g>
+
+  <!-- Section 1 insight box — 40px below cards -->
+  <rect x="80" y="720" width="1040" height="55" rx="10" fill="#f5f3ff" stroke="#ede9fe" stroke-width="1"/>
+  <text x="105" y="743" font-size="14" fill="#7c3aed" font-weight="600">Key Insight</text>
+  <text x="200" y="743" font-size="14" fill="#475569">ReLU creates a network of selective, data-driven gates. Each gate independently decides whether its associated</text>
+  <text x="105" y="763" font-size="14" fill="#475569">decision component participates. The combination of active and inactive gates defines which scoring rule applies to a given lead.</text>
+
+  <!-- Divider -->
+  <line x1="80" y1="805" x2="1120" y2="805" stroke="#e2e8f0" stroke-width="1"/>
+
+
+  <!-- ==================== SECTION 2: DECISION REGIMES ==================== -->
+  <!-- 40px gap -->
+
+  <rect x="80" y="840" width="26" height="26" rx="7" fill="#7c3aed"/>
+  <text x="93" y="858" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="120" y="858" font-size="13" font-weight="700" fill="#7c3aed" letter-spacing="1.5">DECISION REGIMES</text>
+
+  <text x="80" y="900" font-size="28" font-weight="700" fill="#0f172a">Partitioning the Input Space</text>
+
+  <text x="80" y="935" font-size="14" fill="#64748b">The combination of active and inactive ReLU gates partitions the feature space into distinct regions. Within each region,</text>
+  <text x="80" y="957" font-size="14" fill="#64748b">a different linear scoring rule applies. The model learns both where to draw boundaries and which rule governs each region.</text>
+
+  <!-- 2D plane card -->
+  <rect x="80" y="990" width="560" height="440" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" filter="url(#softShadow)"/>
+
+  <!-- Axes -->
+  <line x1="150" y1="1375" x2="150" y2="1025" stroke="#334155" stroke-width="1.5"/>
+  <line x1="150" y1="1375" x2="600" y2="1375" stroke="#334155" stroke-width="1.5"/>
+  <polygon points="600,1375 592,1371 592,1379" fill="#334155"/>
+  <polygon points="150,1025 146,1033 154,1033" fill="#334155"/>
+
+  <!-- Axis labels -->
+  <text x="375" y="1415" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">Website Engagement (page views, time on site, return visits)</text>
+  <text x="108" y="1200" font-size="12" font-weight="600" fill="#334155" text-anchor="middle" transform="rotate(-90, 108, 1200)">Firm Size (employees, revenue)</text>
+
+  <!-- Tick marks X -->
+  <line x1="255" y1="1375" x2="255" y2="1383" stroke="#334155" stroke-width="1"/>
+  <text x="255" y="1398" font-size="10" fill="#94a3b8" text-anchor="middle">Low</text>
+  <line x1="405" y1="1375" x2="405" y2="1383" stroke="#334155" stroke-width="1"/>
+  <text x="405" y="1398" font-size="10" fill="#94a3b8" text-anchor="middle">Med</text>
+  <line x1="555" y1="1375" x2="555" y2="1383" stroke="#334155" stroke-width="1"/>
+  <text x="555" y="1398" font-size="10" fill="#94a3b8" text-anchor="middle">High</text>
+  <!-- Tick marks Y -->
+  <line x1="142" y1="1290" x2="150" y2="1290" stroke="#334155" stroke-width="1"/>
+  <text x="138" y="1294" font-size="10" fill="#94a3b8" text-anchor="end">S</text>
+  <line x1="142" y1="1200" x2="150" y2="1200" stroke="#334155" stroke-width="1"/>
+  <text x="138" y="1204" font-size="10" fill="#94a3b8" text-anchor="end">M</text>
+  <line x1="142" y1="1110" x2="150" y2="1110" stroke="#334155" stroke-width="1"/>
+  <text x="138" y="1114" font-size="10" fill="#94a3b8" text-anchor="end">L</text>
+
+  <!-- Region fills (interactive) -->
+  <g class="region-hover">
+    <rect x="151" y="1026" width="190" height="348" fill="#fef2f2" opacity="0.55" rx="2"/>
+  </g>
+  <g class="region-hover">
+    <rect x="341" y="1200" width="219" height="174" fill="#fffbeb" opacity="0.55" rx="2"/>
+  </g>
+  <g class="region-hover">
+    <rect x="341" y="1026" width="219" height="174" fill="#ecfdf5" opacity="0.55" rx="2"/>
+  </g>
+
+  <!-- Boundary lines -->
+  <line x1="341" y1="1026" x2="341" y2="1374" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <line x1="341" y1="1200" x2="560" y2="1200" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4"/>
+
+  <!-- Region labels -->
+  <rect x="200" y="1172" width="42" height="42" rx="21" fill="#ef4444" opacity="0.12"/>
+  <text x="221" y="1200" font-size="22" font-weight="700" fill="#dc2626" text-anchor="middle">A</text>
+  <text x="221" y="1225" font-size="9" fill="#dc2626" text-anchor="middle">LOW</text>
+
+  <rect x="425" y="1260" width="42" height="42" rx="21" fill="#f59e0b" opacity="0.12"/>
+  <text x="446" y="1288" font-size="22" font-weight="700" fill="#d97706" text-anchor="middle">B</text>
+  <text x="446" y="1313" font-size="9" fill="#d97706" text-anchor="middle">MODERATE</text>
+
+  <rect x="425" y="1085" width="42" height="42" rx="21" fill="#10b981" opacity="0.12"/>
+  <text x="446" y="1113" font-size="22" font-weight="700" fill="#059669" text-anchor="middle">C</text>
+  <text x="446" y="1138" font-size="9" fill="#059669" text-anchor="middle">HIGHEST</text>
+
+  <!-- Region legend cards (right side, interactive) -->
+  <g class="hover-card">
+    <rect x="680" y="990" width="440" height="115" rx="12" fill="#fff5f5" stroke="#fecaca" stroke-width="1" filter="url(#cardShadow)"/>
+    <rect class="card-border" x="680" y="990" width="5" height="115" rx="2" fill="#ef4444" opacity="0.6"/>
+    <text x="715" y="1020" font-size="16" font-weight="700" fill="#dc2626">Region A — Low Engagement</text>
+    <text x="715" y="1044" font-size="13" fill="#475569">Score remains low regardless of firm size.</text>
+    <text x="715" y="1066" font-size="12" fill="#94a3b8">Behavioural intent is insufficient to warrant direct sales attention.</text>
+    <text x="715" y="1086" font-size="12" fill="#94a3b8">No engagement gates are activated — all engagement-linked units output zero.</text>
+    <text class="tooltip-text" x="715" y="1100" font-size="10" fill="#dc2626" font-weight="500">Action: Remain in marketing automation pipeline.</text>
+  </g>
+
+  <g class="hover-card">
+    <rect x="680" y="1120" width="440" height="115" rx="12" fill="#fffbeb" stroke="#fde68a" stroke-width="1" filter="url(#cardShadow)"/>
+    <rect class="card-border" x="680" y="1120" width="5" height="115" rx="2" fill="#f59e0b" opacity="0.6"/>
+    <text x="715" y="1150" font-size="16" font-weight="700" fill="#d97706">Region B — High Engagement / Small Firm</text>
+    <text x="715" y="1174" font-size="13" fill="#475569">Moderate priority — strong interest but limited deal value.</text>
+    <text x="715" y="1196" font-size="12" fill="#94a3b8">Engagement gates active, but firm-size gates remain below threshold.</text>
+    <text x="715" y="1216" font-size="12" fill="#94a3b8">Partial activation pattern creates moderate but bounded scores.</text>
+    <text class="tooltip-text" x="715" y="1230" font-size="10" fill="#d97706" font-weight="500">Action: Automated nurture sequence or junior rep follow-up.</text>
+  </g>
+
+  <g class="hover-card">
+    <rect x="680" y="1250" width="440" height="115" rx="12" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1" filter="url(#cardShadow)"/>
+    <rect class="card-border" x="680" y="1250" width="5" height="115" rx="2" fill="#10b981" opacity="0.6"/>
+    <text x="715" y="1280" font-size="16" font-weight="700" fill="#059669">Region C — High Engagement / Large Firm</text>
+    <text x="715" y="1304" font-size="13" fill="#475569">Highest priority — strong intent combined with high deal potential.</text>
+    <text x="715" y="1326" font-size="12" fill="#94a3b8">Both engagement and firm-size gates fully activated.</text>
+    <text x="715" y="1346" font-size="12" fill="#94a3b8">Full activation pattern yields the maximum priority score range.</text>
+    <text class="tooltip-text" x="715" y="1360" font-size="10" fill="#059669" font-weight="500">Action: Immediate routing to senior sales for high-touch engagement.</text>
+  </g>
+
+  <!-- Section 2 insight box -->
+  <rect x="80" y="1440" width="1040" height="55" rx="10" fill="#f5f3ff" stroke="#ede9fe" stroke-width="1"/>
+  <text x="105" y="1463" font-size="14" fill="#7c3aed" font-weight="600">Key Insight</text>
+  <text x="200" y="1463" font-size="14" fill="#475569">The model does not apply a single rule to all leads. It learns distinct scoring functions for different regions of the input</text>
+  <text x="105" y="1483" font-size="14" fill="#475569">space. Regime boundaries are derived from data and correspond to operationally meaningful thresholds in engagement and firm profile.</text>
+
+  <!-- Divider -->
+  <line x1="80" y1="1525" x2="1120" y2="1525" stroke="#e2e8f0" stroke-width="1"/>
+
+
+  <!-- ==================== SECTION 3: HOW THE MODEL COMPUTES ==================== -->
+
+  <rect x="80" y="1560" width="26" height="26" rx="7" fill="#7c3aed"/>
+  <text x="93" y="1578" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="120" y="1578" font-size="13" font-weight="700" fill="#7c3aed" letter-spacing="1.5">MODEL COMPUTATION</text>
+
+  <text x="80" y="1618" font-size="28" font-weight="700" fill="#0f172a">How the Model Computes</text>
+
+  <text x="80" y="1653" font-size="14" fill="#64748b">The network transforms raw behavioural and firmographic inputs into a continuous priority score (0–1) through a sequence</text>
+  <text x="80" y="1675" font-size="14" fill="#64748b">of linear transformations and conditional activations. The architecture learns which combinations of signals matter most.</text>
+
+  <!-- Neural network card -->
+  <rect x="80" y="1705" width="660" height="240" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" filter="url(#softShadow)"/>
+
+  <!-- Connection lines (behind nodes) -->
+  <line x1="200" y1="1770" x2="368" y2="1762" stroke="#7c3aed" stroke-width="2.5" class="node-pulse"/>
+  <line x1="200" y1="1870" x2="368" y2="1872" stroke="#7c3aed" stroke-width="2.5" class="node-pulse"/>
+  <line x1="200" y1="1870" x2="368" y2="1817" stroke="#7c3aed" stroke-width="2" opacity="0.4"/>
+  <line x1="200" y1="1770" x2="368" y2="1817" stroke="#cbd5e1" stroke-width="1" opacity="0.3"/>
+  <line x1="200" y1="1770" x2="368" y2="1872" stroke="#cbd5e1" stroke-width="1" opacity="0.2"/>
+  <line x1="200" y1="1870" x2="368" y2="1762" stroke="#cbd5e1" stroke-width="1" opacity="0.2"/>
+  <line x1="420" y1="1762" x2="578" y2="1815" stroke="#10b981" stroke-width="2.5" class="node-pulse"/>
+  <line x1="420" y1="1872" x2="578" y2="1825" stroke="#10b981" stroke-width="2" opacity="0.4"/>
+  <line x1="420" y1="1817" x2="578" y2="1820" stroke="#cbd5e1" stroke-width="1" opacity="0.3"/>
+
+  <!-- Input layer -->
+  <text x="170" y="1738" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle" letter-spacing="0.5">INPUTS</text>
+  <circle cx="170" cy="1770" r="30" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="170" y="1766" font-size="10" fill="#94a3b8" text-anchor="middle">Website</text>
+  <text x="170" y="1779" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="600">Engagement</text>
+  <circle cx="170" cy="1870" r="30" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="170" y="1866" font-size="10" fill="#94a3b8" text-anchor="middle">Company</text>
+  <text x="170" y="1879" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="600">Firm Size</text>
+
+  <!-- Hidden layer -->
+  <text x="395" y="1738" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle" letter-spacing="0.5">HIDDEN (ReLU GATES)</text>
+  <circle cx="395" cy="1762" r="26" fill="url(#purpleGrad)"/>
+  <text x="395" y="1767" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="600">h1</text>
+  <circle cx="395" cy="1817" r="26" fill="url(#purpleGrad)"/>
+  <text x="395" y="1822" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="600">h2</text>
+  <circle cx="395" cy="1872" r="26" fill="url(#purpleGrad)"/>
+  <text x="395" y="1877" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="600">h3</text>
+
+  <!-- Output layer -->
+  <text x="610" y="1738" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle" letter-spacing="0.5">OUTPUT</text>
+  <circle cx="610" cy="1820" r="38" fill="url(#greenGrad)"/>
+  <text x="610" y="1814" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700">Priority</text>
+  <text x="610" y="1831" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700">Score</text>
+  <text x="610" y="1875" font-size="10" fill="#64748b" text-anchor="middle">(continuous 0 – 1)</text>
+
+  <!-- Weight annotations -->
+  <text x="275" y="1758" font-size="9" fill="#7c3aed" font-weight="600">w1</text>
+  <text x="275" y="1865" font-size="9" fill="#7c3aed" font-weight="600">w2</text>
+
+  <!-- Computation pipeline (right side) -->
+  <rect x="780" y="1705" width="340" height="240" rx="12" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1" filter="url(#cardShadow)"/>
+  <text x="815" y="1742" font-size="17" font-weight="700" fill="#0f172a">Computation Pipeline</text>
+
+  <rect x="815" y="1765" width="28" height="28" rx="14" fill="#7c3aed"/>
+  <text x="829" y="1784" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="855" y="1780" font-size="13" fill="#475569" font-weight="600">Linear aggregation</text>
+  <text x="855" y="1798" font-size="11" fill="#94a3b8">Weighted sum of each input feature</text>
+
+  <rect x="815" y="1815" width="28" height="28" rx="14" fill="#7c3aed"/>
+  <text x="829" y="1834" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="855" y="1830" font-size="13" fill="#475569" font-weight="600">ReLU activation</text>
+  <text x="855" y="1848" font-size="11" fill="#94a3b8">Conditional gating — suppress or pass</text>
+
+  <rect x="815" y="1865" width="28" height="28" rx="14" fill="#7c3aed"/>
+  <text x="829" y="1884" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="855" y="1880" font-size="13" fill="#475569" font-weight="600">Weighted aggregation</text>
+  <text x="855" y="1898" font-size="11" fill="#94a3b8">Active components combined into final score</text>
+
+  <line x1="815" y1="1915" x2="1095" y2="1915" stroke="#ede9fe" stroke-width="1"/>
+  <text x="815" y="1937" font-size="13" fill="#7c3aed" font-style="italic" font-weight="600">= Conditional piecewise linear decision logic</text>
+
+  <!-- Divider -->
+  <line x1="80" y1="1975" x2="1120" y2="1975" stroke="#e2e8f0" stroke-width="1"/>
+
+
+  <!-- ==================== SECTION 4: WHY DEPTH HELPS ==================== -->
+
+  <rect x="80" y="2010" width="26" height="26" rx="7" fill="#7c3aed"/>
+  <text x="93" y="2028" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="120" y="2028" font-size="13" font-weight="700" fill="#7c3aed" letter-spacing="1.5">DEPTH</text>
+
+  <text x="80" y="2068" font-size="28" font-weight="700" fill="#0f172a">Why Depth Helps</text>
+
+  <text x="80" y="2103" font-size="14" fill="#64748b">Each additional layer composes higher-order features from the outputs of previous layers — enabling the model to capture</text>
+  <text x="80" y="2125" font-size="14" fill="#64748b">interaction effects (e.g., engagement that matters differently at different firm sizes) that no single layer can represent.</text>
+
+  <!-- Layer progression card (interactive layers) -->
+  <rect x="80" y="2155" width="660" height="185" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" filter="url(#softShadow)"/>
+
+  <!-- Layer 1 -->
+  <g class="layer-hover">
+    <rect x="115" y="2190" width="155" height="75" rx="10" fill="url(#layer1Grad)" stroke="#c4b5fd" stroke-width="1.5"/>
+    <text x="192" y="2218" font-size="12" font-weight="700" fill="#6d28d9" text-anchor="middle">Layer 1</text>
+    <text x="192" y="2240" font-size="10" fill="#475569" text-anchor="middle">Detect individual</text>
+    <text x="192" y="2254" font-size="10" fill="#475569" text-anchor="middle">engagement patterns</text>
+  </g>
+
+  <!-- Arrow -->
+  <line x1="270" y1="2228" x2="315" y2="2228" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" marker-end="url(#arrowPurple)"/>
+
+  <!-- Layer 2 -->
+  <g class="layer-hover">
+    <rect x="325" y="2178" width="155" height="100" rx="10" fill="url(#layer2Grad)" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="402" y="2210" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Layer 2</text>
+    <text x="402" y="2232" font-size="10" fill="#ede9fe" text-anchor="middle">Combine behavioural</text>
+    <text x="402" y="2246" font-size="10" fill="#ede9fe" text-anchor="middle">+ firmographic</text>
+    <text x="402" y="2260" font-size="10" fill="#ede9fe" text-anchor="middle">signals</text>
+  </g>
+
+  <!-- Arrow -->
+  <line x1="480" y1="2228" x2="525" y2="2228" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" marker-end="url(#arrowPurple)"/>
+
+  <!-- Layer 3 -->
+  <g class="layer-hover">
+    <rect x="535" y="2168" width="175" height="120" rx="10" fill="url(#layer3Grad)" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="622" y="2202" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Layer 3</text>
+    <text x="622" y="2224" font-size="10" fill="#ede9fe" text-anchor="middle">Identify high-value</text>
+    <text x="622" y="2238" font-size="10" fill="#ede9fe" text-anchor="middle">opportunities using</text>
+    <text x="622" y="2252" font-size="10" fill="#ede9fe" text-anchor="middle">compound criteria</text>
+    <text x="622" y="2274" font-size="9" fill="#c4b5fd" text-anchor="middle">(feature interactions)</text>
+  </g>
+
+  <!-- Section 4 text card -->
+  <rect x="780" y="2155" width="340" height="185" rx="12" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1" filter="url(#cardShadow)"/>
+  <text x="815" y="2190" font-size="14" fill="#475569">Depth enables hierarchical feature</text>
+  <text x="815" y="2212" font-size="14" fill="#475569">composition — the model can represent</text>
+  <text x="815" y="2234" font-size="14" fill="#475569">interactions that no single layer captures.</text>
+
+  <line x1="815" y1="2255" x2="1095" y2="2255" stroke="#ede9fe" stroke-width="1"/>
+  <text x="815" y="2280" font-size="12" fill="#94a3b8">1 layer</text>
+  <rect x="900" y="2268" width="50" height="16" rx="4" fill="#ddd6fe"/>
+  <text x="958" y="2280" font-size="9" fill="#94a3b8">few regions</text>
+  <text x="815" y="2310" font-size="12" fill="#7c3aed" font-weight="600">3 layers</text>
+  <rect x="900" y="2298" width="170" height="16" rx="4" fill="#7c3aed"/>
+  <text x="1078" y="2310" font-size="9" fill="#7c3aed">many regions</text>
+
+  <!-- ==================== FOOTER ==================== -->
+  <rect x="0" y="2380" width="1200" height="120" fill="url(#headerGrad)"/>
+  <rect x="0" y="2380" width="1200" height="3" fill="url(#accentBar)"/>
+  <text x="600" y="2420" font-size="14" fill="#94a3b8" text-anchor="middle">Neural networks implement piecewise linear decision rules across regions of the input space.</text>
+  <text x="600" y="2445" font-size="14" fill="#94a3b8" text-anchor="middle">Each regime applies a distinct scoring function learned from historical conversion data.</text>
+  <text x="600" y="2478" font-size="11" fill="#64748b" text-anchor="middle">Lead Prioritisation Decision System | Executive Briefing | Hover over elements for additional detail</text>
+</svg>
